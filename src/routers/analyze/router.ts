@@ -4,6 +4,7 @@ import fs from 'fs-extra'
 import { Router } from 'express'
 
 import * as llm2 from '@/lib/llm2'
+import { wp } from '@/lib/utils'
 import suuid from 'short-uuid'
 
 import multer from '@/upload-file'
@@ -98,14 +99,4 @@ export default router
 function fixFileName(name: string): string {
   // 修正檔名，避免有特殊字元
   return Buffer.from(name, 'latin1').toString('utf8')
-}
-
-function wp(fn: any) {
-  return async function (req: any, res: any, next: any) {
-    try {
-      await fn(req, res, next)
-    } catch (err) {
-      next(err)
-    }
-  }
 }
